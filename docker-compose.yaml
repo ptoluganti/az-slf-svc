@@ -1,0 +1,42 @@
+version: '3'
+services:
+  # web:
+  #   image: ansible/awx_web
+  #   depends_on:
+  #     - redis
+  #     - postgres
+  #   ports:
+  #     - "8080:8052"
+  #   environment:
+  #     SECRET_KEY: 'Password@123'
+  #     DATABASE_USER: awx
+  #     DATABASE_PASSWORD: awxpass
+  #     DATABASE_NAME: awx
+  #     DATABASE_HOST: postgres
+  #     REDIS_HOST: redis
+
+  # task:
+  #   image: ansible/awx_task
+  #   depends_on:
+  #     - redis
+  #     - postgres
+  #   environment:
+  #     SECRET_KEY: 'Password@123'
+  #     DATABASE_USER: awx
+  #     DATABASE_PASSWORD: awxpass
+  #     DATABASE_NAME: awx
+  #     DATABASE_HOST: postgres
+  #     REDIS_HOST: redis
+
+  # redis:
+  #   image: redis
+
+  postgres:
+    image: postgres:18.3
+    container_name: awx_postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: awx
+      POSTGRES_PASSWORD: awxpass
+      POSTGRES_DB: awx
